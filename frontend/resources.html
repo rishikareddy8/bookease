@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DegreeWay - Resources</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark-navy: #0D1B2A;
+      --navy: #1B263B;
+      --dark-blue: #415A77;
+      --medium-blue: #778DA9;
+      --light-gray: #E0E1DD;
+      --white: #FFFFFF;
+      --shadow: rgba(0, 0, 0, 0.1);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body, html {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--light-gray);
+      color: var(--dark-navy);
+      height: 100vh;
+      width: 100%;
+    }
+    .top-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: var(--white);
+  box-shadow: 0px 2px 6px var(--shadow);
+}
+
+.top-bar .logo h1 {
+  font-family: 'Playfair Display', serif; /* Change to Playfair Display font */
+  font-size: 3em; /* Adjust size of BookEase */
+  font-weight: bold; /* Make it bold */
+  color: var(--dark-navy); /* Set the text color */
+  letter-spacing: 2px; /* Add letter-spacing for a more refined look */
+  margin: 0; /* Remove default margin */
+}
+
+
+    
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background-color: var(--light-gray);
+      padding: 8px 16px;
+      border-radius: 30px;
+      box-shadow: 0 2px 4px var(--shadow);
+      transition: all 0.3s ease;
+    }
+
+    .user-profile:hover {
+      background-color: var(--medium-blue);
+      color: var(--white);
+    }
+
+    .user-profile img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--white);
+    }
+
+    .user-name {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .main-content {
+      padding: 30px 20px;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .resources-container {
+      width: 100%;
+      max-width: 1000px;
+      background-color: var(--white);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .resources-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .resources-header h2 {
+      font-size: 1.5em;
+      color: var(--dark-blue);
+    }
+
+    .resources-header input {
+      padding: 10px;
+      width: 250px;
+      border: 1px solid var(--medium-blue);
+      border-radius: 5px;
+      background-color: var(--light-gray);
+      color: var(--dark-navy);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px;
+    }
+
+    th {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    td {
+      background-color: var(--white);
+      color: var(--dark-navy);
+    }
+
+    tr {
+      border-bottom: 1px solid var(--medium-blue);
+    }
+
+    tr:hover td {
+      background-color: var(--medium-blue);
+      color: var(--white);
+    }
+
+    td button {
+      padding: 8px 12px;
+      background-color: var(--dark-blue);
+      color: var(--white);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    td button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    td button.unavailable {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="logo">
+      <h1>BookEase</h1> <!-- Add BookEase text here -->
+    </div>
+    <div class="user-profile">
+      <img src="https://i.pravatar.cc/150?img=3" alt="User Profile">
+      <span class="user-name">John Doe</span>
+    </div>
+  </div>
+  
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="resources-container">
+      <div class="resources-header">
+        <h2>Available Resources</h2>
+        <input type="text" id="searchInput" placeholder="Search books...">
+      </div>
+      <table id="booksTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>Units</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="bookList">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const apiBaseUrl = "http://localhost:5000/resources";
+
+    const books = [
+    { title: "Engineering Mechanics: Dynamics", units: 10 },
+      { title: "Strength of Materials", units: 15 },
+      { title: "Digital Design", units: 1 },
+      { title: "Introduction to Electrical Engineering", units: 6 },
+      { title: "Control Systems Engineering", units: 5 },
+      { title: "Computer Networks", units: 5 },
+      { title: "Operating System Concepts", units: 8 },
+      { title: "Data Structures and Algorithms in Java", units: 10 },
+      { title: "Fluid Mechanics", units: 9 },
+      { title: "Concrete Technology", units: 2 },
+    { title: "Engineering Mechanics: Dynamics", units: 5 },
+  { title: "Strength of Materials", units: 8 },
+  { title: "Digital Design", units: 4 },
+  { title: "Introduction to Electrical Engineering", units: 9 },
+  { title: "Control Systems Engineering", units: 7 },
+  { title: "Computer Networks", units: 3 },
+  { title: "Operating System Concepts", units: 6 },
+  { title: "Data Structures and Algorithms in Java", units: 2 },
+  { title: "Fluid Mechanics", units: 6 },
+  { title: "Concrete Technology", units: 8 },
+  { title: "Advanced 3D Printing Technology", units: 3 },
+  { title: "Advanced Automobile Engineering", units: 4 },
+  { title: "Advanced Civil Engineering", units: 2 },
+  { title: "Advanced Computer Architecture", units: 5 },
+  { title: "Advanced Electrical Engineering", units: 9 },
+  { title: "Advanced Engineering Drawing", units: 7 },
+  { title: "Advanced Environmental Engineering", units: 3 },
+  { title: "Advanced Finite Element Methods", units: 8 },
+  { title: "Advanced Geotechnical Engineering", units: 4 },
+  { title: "Advanced Machine Learning", units: 6 },
+  { title: "Advanced Nanotechnology", units: 1 },
+  { title: "Advanced Power Systems", units: 7 },
+  { title: "Advanced Project Management", units: 5 },
+  { title: "Advanced Quantum Computing", units: 8 },
+  { title: "Advanced Renewable Energy", units: 10 },
+  { title: "Advanced Robotics", units: 6 },
+  { title: "Advanced Signal Processing", units: 3 },
+  { title: "Advanced Software Engineering", units: 9 },
+  { title: "Basics of Artificial Intelligence", units: 4 },
+  { title: "Basics of Bioengineering", units: 7 },
+  { title: "Basics of Blockchain Technology", units: 6 },
+  { title: "Basics of CAD/CAM", units: 8 },
+  { title: "Basics of Communication Systems", units: 5 },
+  { title: "Basics of Control Systems", units: 9 },
+  { title: "Basics of Cybersecurity", units: 6 },
+  { title: "Basics of Database Systems", units: 2 },
+  { title: "Basics of Data Science", units: 8 },
+  { title: "Basics of Digital Signal Processing", units: 7 },
+  { title: "Basics of Embedded Systems", units: 5 },
+  { title: "Basics of Engineering Economics", units: 9 },
+  { title: "Basics of Engineering Mathematics", units: 4 },
+  { title: "Basics of Environmental Engineering", units: 6 },
+  { title: "Basics of Fluid Dynamics", units: 10 },
+  { title: "Basics of Geotechnical Engineering", units: 7 },
+  { title: "Basics of Highway Engineering", units: 5 },
+  { title: "Basics of Instrumentation", units: 3 },
+  { title: "Basics of Machine Vision", units: 6 },
+  { title: "Basics of Matlab Programming", units: 8 },
+  { title: "Basics of Mechanical Engineering", units: 4 },
+  { title: "Basics of Microprocessors", units: 2 },
+  { title: "Basics of Nanotechnology", units: 9 },
+  { title: "Basics of Power Systems", units: 7 },
+  { title: "Basics of Programming in Python", units: 6 },
+  { title: "Basics of Quantum Computing", units: 8 },
+  { title: "Basics of Robotics", units: 3 },
+  { title: "Basics of Signal Processing", units: 5 },
+  { title: "Basics of Software Engineering", units: 9 },
+  { title: "Basics of Statics", units: 6 },
+  { title: "Basics of Structural Analysis", units: 4 },
+  { title: "Basics of Sustainable Engineering", units: 10 },
+  { title: "Basics of Systems Design", units: 5 },
+  { title: "Cloud Computing Essentials", units: 3 },
+  { title: "Communication Systems Engineering", units: 7 },
+  { title: "Computer Engineering Principles", units: 6 },
+  { title: "Control Systems and Instrumentation", units: 2 },
+  { title: "Cybersecurity for Engineers", units: 8 },
+  { title: "Data Science for Engineers", units: 5 },
+  { title: "Digital Signal Processing Techniques", units: 9 },
+  { title: "Electrical Engineering Basics", units: 4 },
+  { title: "Embedded Systems Design", units: 7 },
+  { title: "Engineering Economics Made Easy", units: 6 },
+  { title: "Engineering Mathematics Essentials", units: 3 },
+  { title: "Engineering Thermodynamics", units: 8 },
+  { title: "Environmental Engineering Fundamentals", units: 5 },
+  { title: "Finite Element Analysis in Practice", units: 4 },
+  { title: "Fluid Dynamics for Engineers", units: 9 },
+  { title: "Geotechnical Engineering Basics", units: 7 },
+  { title: "Heat Transfer Fundamentals", units: 10 },
+  { title: "Highway Engineering and Design", units: 3 },
+  { title: "Instrumentation and Control", units: 8 },
+  { title: "Introduction to 3D Printing", units: 4 },
+  { title: "Introduction to Artificial Intelligence", units: 7 },
+  { title: "Introduction to Cloud Computing", units: 5 },
+  { title: "Introduction to Computer Architecture", units: 6 },
+  { title: "Introduction to Cybersecurity", units: 4 },
+  { title: "Introduction to Data Science", units: 9 },
+  { title: "Introduction to Digital Signal Processing", units: 5 },
+  { title: "Introduction to Embedded Systems", units: 3 },
+  { title: "Introduction to Machine Learning", units: 8 },
+  { title: "Introduction to Nanotechnology", units: 6 },
+  { title: "Introduction to Robotics", units: 4 },
+  { title: "Machine Learning for Engineers", units: 7 },
+  { title: "Matlab for Engineers", units: 5 },
+  { title: "Microprocessors and Interfacing", units: 2 },
+  { title: "Power Systems Engineering", units: 8 },
+  { title: "Programming in Python for Engineers", units: 6 },
+  { title: "Project Management in Engineering", units: 3 },
+  { title: "Quantum Computing for Engineers", units: 9 },
+  { title: "Renewable Energy Systems", units: 4 },
+  { title: "Robotics and Automation", units: 6 },
+  { title: "Software Engineering Practices", units: 7 },
+  { title: "Structural Analysis Essentials", units: 5 },
+  { title: "Sustainable Engineering Solutions", units: 8 },
+  { title: "Systems Design and Architecture", units: 4 },
+  { title: "VLSI Design Principles", units: 7 },
+  { title: "Wireless Communication Technologies", units: 6 }
+    ];
+
+    function renderBooks() {
+      const tbody = document.getElementById("bookList");
+      tbody.innerHTML = "";
+      books.forEach((book, index) => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${book.title}</td>
+          <td class="units">${book.units}</td>
+          <td>
+            <button onclick="borrowBook(${index}, this)" ${book.units === 0 ? 'class="unavailable" disabled' : ''}>
+              ${book.units === 0 ? "Unavailable" : "Get"}
+            </button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function borrowBook(index, button) {
+      const book = books[index];
+      const email = prompt("Enter your email to borrow this book:");
+      if (!email) return;
+
+      fetch(`${apiBaseUrl}/borrow`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, bookTitle: book.title }),
+      })
+        .then(res => res.json().then(data => ({ ok: res.ok, data })))
+        .then(({ ok, data }) => {
+          if (!ok) throw new Error(data.error || "Failed to borrow book.");
+          alert(data.message);
+
+          book.units--;
+          renderBooks();
+        })
+        .catch(err => {
+          console.error(err);
+          alert(err.message || "Error borrowing book.");
+        });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", function () {
+      const query = this.value.toLowerCase();
+      const rows = document.querySelectorAll("#bookList tr");
+      rows.forEach(row => {
+        const title = row.cells[1].textContent.toLowerCase();
+        row.style.display = title.includes(query) ? "" : "none";
+      });
+    });
+
+    // Initial load
+    renderBooks();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+[
+  {
+    "title": "Engineering Mechanics: Dynamics",
+    "author": "J.L. Meriam & L.G. Kraige",
+    "publishedYear": 2011,
+    "subject": "Mechanical Engineering",
+    "borrowed": true
+  },
+  {
+    "title": "Strength of Materials",
+    "author": "R.K. Bansal",
+    "publishedYear": 2008,
+    "subject": "Mechanical Engineering",
+    "borrowed": false
+  },
+  {
+    "title": "Digital Design",
+    "author": "M. Morris Mano",
+    "publishedYear": 2012,
+    "subject": "Electrical Engineering",
+    "borrowed": false
+  },
+  {
+    "title": "Introduction to Electrical Engineering",
+    "author": "Mulukutla S. Sarma",
+    "publishedYear": 2004,
+    "subject": "Electrical Engineering",
+    "borrowed": false
+  },
+  {
+    "title": "Control Systems Engineering",
+    "author": "Norman S. Nise",
+    "publishedYear": 2011,
+    "subject": "Electrical Engineering",
+    "borrowed": false
+  },
+  {
+    "title": "Computer Networks",
+    "author": "Andrew S. Tanenbaum",
+    "publishedYear": 2013,
+    "subject": "Computer Science",
+    "borrowed": false
+  },
+  {
+    "title": "Operating System Concepts",
+    "author": "Abraham Silberschatz",
+    "publishedYear": 2014,
+    "subject": "Computer Science",
+    "borrowed": true
+  },
+  {
+    "title": "Data Structures and Algorithms in Java",
+    "author": "Robert Lafore",
+    "publishedYear": 2014,
+    "subject": "Computer Science",
+    "borrowed": false
+  },
+  {
+    "title": "Fluid Mechanics",
+    "author": "Frank M. White",
+    "publishedYear": 2016,
+    "subject": "Civil Engineering",
+    "borrowed": false
+  },
+  {
+    "title": "Concrete Technology",
+    "author": "M.S. Shetty",
+    "publishedYear": 2006,
+    "subject": "Civil Engineering",
+    "borrowed": false
+  }
+]

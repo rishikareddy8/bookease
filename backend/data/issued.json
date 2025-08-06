@@ -1,0 +1,25 @@
+{
+  "rish@example.com": [],
+  "whatt@example.com": [
+    {
+      "title": "Engineering Mechanics: Dynamics",
+      "author": "J.L. Meriam & L.G. Kraige",
+      "publishedYear": 2011,
+      "subject": "Mechanical Engineering",
+      "borrowed": true,
+      "borrowedOn": "2024-11-24T10:02:49.502Z",
+      "returnBy": "2024-12-08T10:02:49.502Z"
+    }
+  ],
+  "vrinda@example.com": [
+    {
+      "title": "Operating System Concepts",
+      "author": "Abraham Silberschatz",
+      "publishedYear": 2014,
+      "subject": "Computer Science",
+      "borrowed": true,
+      "borrowedOn": "2024-11-25T05:28:46.611Z",
+      "returnBy": "2024-12-09T05:28:46.611Z"
+    }
+  ]
+}

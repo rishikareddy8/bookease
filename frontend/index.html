@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BookEase</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark-navy: #0D1B2A;
+      --navy: #1B263B;
+      --dark-blue: #415A77;
+      --medium-blue: #778DA9;
+      --light-gray: #E0E1DD;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url('/mnt/data/image.png') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      color: var(--dark-navy);
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--dark-navy);
+      padding: 1.5em;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3em;
+      font-weight: bold;
+      color: var(--light-gray);
+      letter-spacing: 2px;
+      margin: 0;
+    }
+
+    .login-btn {
+      background-color: var(--medium-blue);
+      color: var(--light-gray);
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.3s;
+      text-decoration: none;
+    }
+
+    .login-btn:hover {
+      background-color: var(--dark-blue);
+      transform: scale(1.05);
+    }
+
+    #hero {
+      text-align: center;
+      padding: 100px 20px;
+      color: var(--dark-navy);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(5px);
+      animation: fadeInUp 1.5s ease-in-out;
+    }
+
+    #hero h2 {
+      font-size: 2.5em;
+      color: var(--dark-blue);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    #hero p {
+      font-size: 1.2em;
+      color: var(--navy);
+      margin-top: 10px;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    #hero button {
+      background-color: var(--medium-blue);
+      color: var(--light-gray);
+      border: none;
+      padding: 12px 25px;
+      font-size: 1em;
+      cursor: pointer;
+      border-radius: 5px;
+      font-weight: 600;
+      margin-top: 20px;
+      transition: background-color 0.3s, transform 0.3s;
+    }
+
+    #hero button:hover {
+      background-color: var(--dark-blue);
+      transform: scale(1.05);
+    }
+
+    .feature {
+      padding: 40px 20px;
+      background-color: rgba(255, 255, 255, 0.9);
+      margin: 20px auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.6s ease;
+      max-width: 900px;
+      color: var(--dark-navy);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: var(--navy);
+      color: var(--light-gray);
+      font-size: 0.9em;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.5em;
+      }
+
+      #hero h2 {
+        font-size: 2em;
+      }
+
+      .feature h3 {
+        font-size: 1.8em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>BookEase</h1>
+    <a href="login.html" class="login-btn">Log In</a>
+  </header>
+
+  <section id="hero">
+    <h2>Access Knowledge with Ease</h2>
+    <p>Your one-stop solution to borrow, manage, and explore academic books — anytime, anywhere.</p>
+    <button onclick="location.href='signup.html'">Get Started</button>
+  </section>
+
+  <section class="feature">
+    <h3>Easy Book Borrowing</h3>
+    <p>Quickly search and borrow from a curated collection of academic titles across disciplines. No lines, no hassle.</p>
+  </section>
+
+  <section class="feature">
+    <h3>Live Inventory Tracking</h3>
+    <p>Know exactly how many copies are left in real time. Get notified when books are unavailable or restocked.</p>
+  </section>
+
+  <section class="feature">
+    <h3>Personalized Academic Support</h3>
+    <p>Get recommendations based on your course, semester, and academic needs to study smarter and finish faster.</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2024 BookEase. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener("scroll", () => {
+      const features = document.querySelectorAll(".feature");
+      features.forEach(feature => {
+        const rect = feature.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          feature.style.opacity = 1;
+          feature.style.transform = "translateY(0)";
+        }
+      });
+    });
+
+    window.onload = () => {
+      const features = document.querySelectorAll(".feature");
+      features.forEach(feature => {
+        const rect = feature.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          feature.style.opacity = 1;
+          feature.style.transform = "translateY(0)";
+        }
+      });
+    };
+  </script>
+
+</body>
+</html>

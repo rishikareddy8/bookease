@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - DegreeWay</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* Define Color Palette */
+        :root {
+            --dark-navy: #0D1B2A;
+            --navy: #1B263B;
+            --dark-blue: #415A77;
+            --medium-blue: #778DA9;
+            --light-gray: #E0E1DD;
+        }
+
+        /* Global Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: url('/mnt/data/image.png') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            color: var(--dark-navy);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Form Container */
+        .form-container {
+            max-width: 400px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--dark-blue);
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 1.1em;
+            color: var(--dark-navy);
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid var(--medium-blue);
+            border-radius: 5px;
+            font-size: 1em;
+            color: var(--dark-navy);
+        }
+
+        /* Button Style */
+        input[type="submit"] {
+            width: 100%;
+            padding: 8px 15px;
+            font-size: 0.9em;
+            background-color: var(--medium-blue);
+            color: var(--light-gray);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+            margin-top: 10px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: var(--dark-blue);
+            transform: scale(1.05);
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .signup-link a {
+            color: var(--medium-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .signup-link a:hover {
+            color: var(--dark-blue);
+        }
+    </style>
+    <script>
+        async function handleLogin(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            try {
+                const response = await fetch('http://localhost:5000/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password }),
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert(data.message);
+                    localStorage.setItem('token', data.token); // Save token for future authenticated requests
+                    window.location.href = "resources.html"; // Redirect to the home page
+                } else {
+                    alert(data.error || "Login failed!");
+                }
+            } catch (error) {
+                alert("An error occurred during login.");
+                console.error(error);
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Login</h2>
+        <form onsubmit="handleLogin(event)">
+            <label for="email">Email</label>
+            <input type="text" id="email" name="email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+
+            <input type="submit" value="Login">
+        </form>
+
+        <div class="signup-link">
+            <p>Don't have an account? <a href="signup.html">Sign up</a></p>
+        </div>
+    </div>
+
+</body>
+</html>

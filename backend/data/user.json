@@ -1,0 +1,40 @@
+[
+  {
+    "username": "testuser",
+    "email": "test@example.com",
+    "password": "$2a$10$cDCCX6V.YTACK5L9fc7j7e9Ai0d2EcrSVG8Mi1k/BV8/WQUvLs/OK",
+    "profilePic": ""
+  },
+  {
+    "username": "newUsernamer",
+    "email": "rish@example.com",
+    "password": "newPassword",
+    "profilePic": "",
+    "borrowedBooks": []
+  },
+  {
+    "username": "rorygilmore",
+    "email": "rorygilmore@example.com",
+    "password": "$2a$10$MzAWKBqrT3CcWpNwPeCkieesRzDYS1q/fjOmBZ1Nj0gtdROH0EJKO"
+  },
+  {
+    "username": "whatt",
+    "email": "whatt@example.com",
+    "password": "$2a$10$3cmxEHM3.SaQ2iY2IDEZlO/EMDCeglzzqQYMfNzhEwnucHMqdXlq."
+  },
+  {
+    "username": "vrindap",
+    "email": "vrinda@example.com",
+    "password": "$2a$10$eLKNzh.NWLjVOLeu4gkelOeOtY84GQNJxTE2A8Oszwp/UFkI23pj2"
+  },
+  {
+    "username": "roshan",
+    "email": "roshan@example.com",
+    "password": "$2a$10$O0DEInKAfHhSI.xirNly/.lea5K9vYkllpfRwLDA1DhYn7W5ojVZy"
+  },
+  {
+    "username": "sometest1",
+    "email": "sometest@gmail.com",
+    "password": "$2a$10$mxiK4zujpe21pIFsA9esY.A5r.u9MsWjhtFaYrlxyR82BsML3PzB6"
+  }
+]
